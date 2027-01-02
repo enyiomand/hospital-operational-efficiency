@@ -1,0 +1,77 @@
+Stage,Check,Status,Details
+Reference,Hospitals row count,PASS,4 / 4
+Reference,Hospitals unique PK,PASS,4 distinct identifiers
+Reference,Departments row count,PASS,29 / 29
+Reference,Departments unique PK,PASS,29 distinct identifiers
+Reference,Service_Units row count,PASS,48 / 48
+Reference,Service_Units unique PK,PASS,48 distinct identifiers
+Reference,Patients row count,PASS,"100,000 / 100,000"
+Reference,Patients unique PK,PASS,"100,000 distinct identifiers"
+Reference,Staff row count,PASS,"3,000 / 3,000"
+Reference,Staff unique PK,PASS,"3,000 distinct identifiers"
+Reference,Beds row count,PASS,"1,200 / 1,200"
+Reference,Beds unique PK,PASS,"1,200 distinct identifiers"
+Reference,Departments foreign key,PASS,0 orphans
+Reference,Service_Units foreign key,PASS,0 orphans
+Reference,Staff foreign key,PASS,0 orphans
+Reference,Beds foreign key,PASS,0 orphans
+Reference,Beds only in inpatient units,PASS,"All 1,200 beds mapped to inpatient units"
+Reference,Unit mix,PASS,22 inpatient / 24 outpatient / 2 emergency
+Reference,Hospital bed targets,PASS,"{'1001': 420, '1002': 570, '1003': 90, '1004': 120}"
+Reference,Staff date ordering,PASS,All staff end dates follow start dates
+Reference,Staff positive rates,PASS,All hourly rates positive
+Reference,Patient birth year valid,PASS,Birth years within synthetic bounds
+Reference,Bed dates,PASS,Commissioned before decommissioned
+Reference,Total row count,PASS,"104,281 records"
+Inpatient,Exact admissions,PASS,155000
+Inpatient,Exact bed stays,PASS,190000
+Inpatient,Exact readiness,PASS,125000
+Inpatient,Admissions unique PK,PASS,155000
+Inpatient,Bed_Stays unique PK,PASS,190000
+Inpatient,Discharge_Readiness unique PK,PASS,125000
+Inpatient,Patient FK,PASS,All patients exist
+Inpatient,Admission unit FK,PASS,All initial units inpatient
+Inpatient,Bed FK,PASS,All beds exist
+Inpatient,Bed-stay admission FK,PASS,All admissions exist
+Inpatient,Readiness admission FK,PASS,All admissions exist
+Inpatient,One readiness per admission,PASS,Unique
+Inpatient,Admission time order,PASS,All discharge after admission
+Inpatient,Bed stay time order,PASS,All stays positive
+Inpatient,At least one stay per admission,PASS,All admissions have bed stay
+Inpatient,Readiness timestamps valid,PASS,Readiness within admission
+Inpatient,Stay within admission,PASS,All stay intervals contained
+Inpatient,Bed stays do not overlap,PASS,No concurrent allocations
+Inpatient,No patient admission overlaps,PASS,No simultaneous admissions
+Inpatient,Transfers exactly 35000,PASS,"35,000 admissions with two bed stays"
+Inpatient,Bed stays remain same hospital,PASS,No cross-hospital transfer
+Inpatient,Readiness delay reconciles,PASS,Rounded to 2 decimals
+Remaining operational,Bed_Occupancy_Daily row count,PASS,16082
+Remaining operational,Bed_Occupancy_Daily unique PK,PASS,16082
+Remaining operational,Appointment_Slots row count,PASS,450000
+Remaining operational,Appointment_Slots unique PK,PASS,450000
+Remaining operational,Appointments row count,PASS,360000
+Remaining operational,Appointments unique PK,PASS,360000
+Remaining operational,Department_Capacity_Daily row count,PASS,17544
+Remaining operational,Department_Capacity_Daily unique PK,PASS,17544
+Remaining operational,Staff_Shifts row count,PASS,900000
+Remaining operational,Staff_Shifts unique PK,PASS,900000
+Remaining operational,Operational_Costs row count,PASS,2784
+Remaining operational,Operational_Costs unique PK,PASS,2784
+Remaining operational,Occupancy bounds,PASS,All census values valid
+Remaining operational,Occupancy reconciles to bed stays,PASS,387944
+Remaining operational,Occupancy inpatient FK,PASS,valid
+Remaining operational,Slot outpatient FK,PASS,valid
+Remaining operational,Appointment slot FK,PASS,valid
+Remaining operational,Appointment patient FK,PASS,valid
+Remaining operational,Appointment booking chronological,PASS,valid
+Remaining operational,Cancellation timestamp ordering,PASS,valid
+Remaining operational,Capacity slot totals,PASS,matched
+Remaining operational,Capacity outcome totals,PASS,matched
+Remaining operational,Shift staff FK,PASS,valid
+Remaining operational,Shift unit FK,PASS,valid
+Remaining operational,Shift cost reconciliation,PASS,matched
+Remaining operational,Shift times valid,PASS,valid
+Remaining operational,Costs department FK,PASS,valid
+Remaining operational,Cost values positive,PASS,valid
+Remaining operational,Costs 4 categories per month,PASS,matched
+Remaining operational,No duplicated daily unit dates,PASS,valid
